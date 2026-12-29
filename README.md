@@ -4,6 +4,29 @@ A portfolio of independent projects that apply game theory and mechanism design 
 
 Each project is its own GitHub repository with a reproducible pipeline, offline tests, an executed notebook, a FastAPI service, and a README that states its data, model, and limitations. There is no CI/CD.
 
+## System design overview
+
+This conceptual workflow describes the shared structure of the studies, not
+an integrated production platform. Some inputs and agents are simulated.
+
+```mermaid
+flowchart LR
+    A["Observed data or simulated scenarios"] --> B["Validate inputs and define participants"]
+    B --> C["Specify strategies, incentives and constraints"]
+    C --> D["Estimate payoffs or behavioral parameters"]
+    D --> E["Choose auction, matching, allocation or game"]
+    E --> F["Solve or simulate candidate outcomes"]
+    F --> G["Compare baselines, equilibrium and welfare"]
+    G --> H["Sensitivity and assumption checks"]
+    H --> I["Decision report or API"]
+    I --> J["Observed or simulated outcomes"]
+    J --> K["Review assumptions and update scenarios"]
+    K --> C
+```
+
+Simulation outcomes are conditional on the specified rules and assumptions;
+they are not evidence of observed behavior.
+
 ## Projects
 
 | # | Name | Dataset | Main method | Repository |
